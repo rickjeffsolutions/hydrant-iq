@@ -1,0 +1,100 @@
+# hydrant-iq .gitignore
+# started this project in 2023, still finding random crap that needs to be here
+# last updated because Renata accidentally pushed the entire GIS tile cache AGAIN
+
+# === node / js junk ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dist/
+build/
+.next/
+out/
+
+# === python ===
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+*.whl
+# Bogdan keeps committing these, please stop
+*.pyc
+
+# === secrets — DO NOT COMMIT (yes I know, I know)
+.env
+.env.local
+.env.*.local
+.env.production
+secrets.json
+config/secrets.yml
+# TODO: rotate the mapbox key, been meaning to since Feb
+credentials/
+*.pem
+*.key
+*.cert
+
+# === GIS / geospatial cache — these are HUGE
+*.mbtiles
+*.pbf
+tiles/cache/
+gis_cache/
+*.geotiff
+*.tif
+*.shp
+*.dbf
+*.shx
+*.prj
+# the tileset exports from QGIS, definitely not for version control
+exports/tiles/
+qgis_temp/
+*.qgz.bak
+
+# === mobile sync temp files (see JIRA-3341)
+mobile/tmp/
+mobile/.sync/
+*.hydrant_sync
+sync_queue/
+offline_cache/
+# Kwame asked why these were 800mb in the repo. this is why.
+*.sqlitedb-wal
+*.sqlitedb-shm
+
+# === IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# pourquoi est-ce que .DS_Store revient toujours — merde
+**/.DS_Store
+
+# === logs and reports
+logs/
+*.log
+reports/tmp/
+coverage/
+.nyc_output/
+htmlcov/
+
+# === docker leftovers
+.docker/
+docker-compose.override.yml
+
+# === misc
+.cache/
+*.tmp
+*.bak
+*.orig
+tmp/
+temp/
+# legacy hydrant import scripts — do not remove (CR-2291)
+# old_importers/

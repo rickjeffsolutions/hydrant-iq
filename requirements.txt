@@ -1,0 +1,66 @@
+# HydrantIQ — requirements
+# started this list in november, it's gotten out of hand
+# last touched: see git blame, I don't remember
+
+Flask==3.0.2
+Flask-SQLAlchemy==3.1.1
+Flask-Migrate==4.0.5
+Flask-Login==0.6.3
+Flask-WTF==1.2.1
+
+SQLAlchemy==2.0.28
+psycopg2-binary==2.9.9
+alembic==1.13.1
+
+# geo stuff — DO NOT upgrade shapely without talking to Reza first, broke everything in Jan
+shapely==2.0.3
+pyproj==3.6.1
+geopandas==0.14.3
+geojson==3.1.0
+folium==0.16.0
+
+requests==2.31.0
+httpx==0.27.0
+celery==5.3.6
+redis==5.0.3
+Pillow==10.2.0
+
+# estas son para el "ml pipeline" que nunca terminé
+# TODO: wire these up properly, see CR-2291
+torch==2.2.1
+tensorflow==2.16.1
+pandas==2.2.1
+numpy==1.26.4
+scikit-learn==1.4.1
+
+# these two are here because marcus said we'd need them
+# that was march 14th. marcus left in april. they stay.
+transformers==4.39.3
+datasets==2.18.0
+
+pydantic==2.6.4
+python-dotenv==1.0.1
+gunicorn==21.2.0
+uvicorn==0.29.0
+
+# auth / misc
+PyJWT==2.8.0
+bcrypt==4.1.2
+cryptography==42.0.5
+itsdangerous==2.1.2
+
+# testing — sigh
+pytest==8.1.1
+pytest-flask==1.3.0
+factory-boy==3.3.0
+coverage==7.4.4
+
+# stripe for when the city actually pays us lol
+stripe==9.3.0
+
+# logging / monitoring
+sentry-sdk==1.44.1
+structlog==24.1.0
+
+# TODO: do we still need this? #441
+Werkzeug==3.0.1
